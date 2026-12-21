@@ -158,7 +158,7 @@ jobs:
           persist-credentials: false
 
       - name: Run Gemini Cherry-Pick PR Reviewer
-        uses: ./.github/actions/cherry-pick-review
+        uses: $/.github/actions/cherry-pick-review
         with:
           github_token: ${{ github.token }}
           review_token: ${{ secrets.BAZEL_IO_TOKEN || github.token }}

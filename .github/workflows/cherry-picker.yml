@@ -27,7 +27,7 @@ jobs:
           persist-credentials: false
       - if: github.event.pull_request
         name: Run cherrypicker on closed PR
-        uses: ./.github/actions/cherry-picker
+        uses: $/.github/actions/cherry-picker
         with:
           triggered-on: closed
           pr-number: ${{ github.event.number }}
@@ -36,7 +36,7 @@ jobs:
           labeler-token: ${{ secrets.BAZEL_IO_TOKEN }}
       - if: github.event.issue
         name: Run cherrypicker on closed issue
-        uses: ./.github/actions/cherry-picker
+        uses: $/.github/actions/cherry-picker
         with:
           triggered-on: closed
           pr-number: ${{ github.event.issue.number }}
@@ -60,7 +60,7 @@ jobs:
           persist-credentials: false
       - if: startsWith(github.event.issue.body, 'Forked from')
         name: Run cherrypicker on comment
-        uses: ./.github/actions/cherry-picker
+        uses: $/.github/actions/cherry-picker
         with:
           triggered-on: commented
           pr-number: ${{ github.event.issue.body }}
@@ -71,7 +71,7 @@ jobs:
           labeler-token: ${{ secrets.BAZEL_IO_TOKEN }}
       - if: startsWith(github.event.issue.body, '### Commit IDs')
         name: Run cherrypicker on demand
-        uses: ./.github/actions/cherry-picker
+        uses: $/.github/actions/cherry-picker
         with:
           triggered-on: ondemand
           milestone-title: ${{ github.event.milestone.title }}
